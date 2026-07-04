@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 209, 213, 219;
+  --background-start-rgb: 11, 15, 20;
+  --background-end-rgb: 11, 15, 20;
+}
+
+@layer base {
+  :root {
+    --background: 210 29% 6%; /* #0B0F14 */
+    --foreground: 218 11% 83%; /* #D1D5DB */
+    --card: 216 22% 11%; /* #151A21 */
+    --card-foreground: 218 11% 83%;
+    --popover: 216 22% 11%;
+    --popover-foreground: 218 11% 83%;
+    --primary: 186 100% 50%; /* #00E5FF */
+    --primary-foreground: 210 29% 6%;
+    --secondary: 258 90% 66%; /* #8B5CF6 */
+    --secondary-foreground: 218 11% 83%;
+    --muted: 216 22% 15%;
+    --muted-foreground: 218 11% 60%;
+    --accent: 186 100% 50%;
+    --accent-foreground: 210 29% 6%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 216 22% 18%;
+    --input: 216 22% 15%;
+    --ring: 186 100% 50%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-color: #0B0F14;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(21, 26, 33, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 229, 255, 0.08);
+  }
+
+  .glass-strong {
+    background: rgba(21, 26, 33, 0.7);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(0, 229, 255, 0.15);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 40px rgba(0, 229, 255, 0.2), 0 0 80px rgba(0, 229, 255, 0.1);
+  }
+
+  .glow-violet {
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.2), 0 0 80px rgba(139, 92, 246, 0.1);
+  }
+
+  .glow-cyan-sm {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
+  }
+
+  .glow-violet-sm {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+  }
+
+  .text-gradient-cyan-violet {
+    background: linear-gradient(135deg, #00E5FF 0%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, #00E5FF 0%, #D1D5DB 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-dark {
+    background: linear-gradient(135deg, #0B0F14 0%, #151A21 100%);
+  }
+
+  .hover-glow-cyan {
+    transition: all 0.3s ease;
+  }
+
+  .hover-glow-cyan:hover {
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.15);
+    border-color: rgba(0, 229, 255, 0.25);
+  }
+
+  .hover-glow-violet {
+    transition: all 0.3s ease;
+  }
+
+  .hover-glow-violet:hover {
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.15);
+    border-color: rgba(139, 92, 246, 0.25);
+  }
+
+  .cyber-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(0, 229, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 229, 255, 0.02) 1px, transparent 1px);
+    background-position: center;
+  }
+
+  .cyber-grid-dense {
+    background-size: 20px 20px;
+    background-image: 
+      linear-gradient(to right, rgba(139, 92, 246, 0.015) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(139, 92, 246, 0.015) 1px, transparent 1px);
+    background-position: center;
+  }
+
+  .cyber-border-glow-cyan {
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.1), inset 0 0 10px rgba(0, 229, 255, 0.03);
+  }
+
+  .cyber-border-glow-violet {
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.1), inset 0 0 10px rgba(139, 92, 246, 0.03);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0F14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #151A21;
+  border: 1px solid rgba(0, 229, 255, 0.08);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.15);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 229, 255, 0.08); }
+  50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.15); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
